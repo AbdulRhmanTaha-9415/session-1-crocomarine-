@@ -1,0 +1,34 @@
+'''
+This is a class of the authors 
+It have the authors name , and is and all books published by him 
+he can add or remove books from the collection 
+if he added a book it will be regesitered as new object as book class
+and if he removed a book it will be removed from the library  
+'''
+
+class Author :
+    def __init__(self, name , age , id ):
+        self.__name = name 
+        self.__age = age 
+        self.__id = id
+        self.bookspublishedbyhim =  []
+    
+
+'''
+Takes all the book data from the author 
+Then initialize a new book with all the data 
+'''
+    def add_book(self, name, id ,fees, puplished_time):
+        new_book = Books( name, id,self,fees, puplished_time, is_available = True)
+        return new_book
+
+'''
+Takes the book name from the author  
+And remove it from the library
+Then put his pointer on an orhpan 
+'''
+
+    def remove_book(self , book):
+        if book in self.bookspublishedbyhim:
+            self.bookspublishedbyhim.remove(book)
+            book.author = None  
